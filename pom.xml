@@ -31,7 +31,7 @@
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 		<exec.skip>true</exec.skip>
-		<ecuacion-lib.version>16.1.0</ecuacion-lib.version>
+		<ecuacion-lib.version>17.0.0-rc.1</ecuacion-lib.version>
 		<ecuacion-splib.version>5.0.0-beta.15</ecuacion-splib.version>
 	</properties>
 

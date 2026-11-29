@@ -17,7 +17,7 @@ public class Main {
     System.out.println("getItem: " + form.getItem("productCode").getItemNameKey());
 
     try {
-      var params = Violations.newMessageParameters().isMessageWithItemName(true);
+      var params = Violations.newMessageParameters().showsItemName(true);
       new Violations().validate(form).messageParameters(params).throwIfAny();
     } catch (ViolationException ex) {
       for (String message : ExceptionUtil.getMessageList(ex, false)) {
@@ -31,7 +31,7 @@ public class Main {
     System.out.println("getItem: " + form.getItem("productCode").getItemNameKey());
 
     try {
-      var params = Violations.newMessageParameters().isMessageWithItemName(true);
+      var params = Violations.newMessageParameters().showsItemName(true);
       new Violations().validate(form).messageParameters(params).throwIfAny();
     } catch (ViolationException ex) {
       for (String message : ExceptionUtil.getMessageList(ex, false)) {
@@ -45,7 +45,7 @@ public class Main {
     System.out.println("getItem: " + form.getItem("productCode").getItemNameKey());
 
     try {
-      var params = Violations.newMessageParameters().isMessageWithItemName(true);
+      var params = Violations.newMessageParameters().showsItemName(true);
       new Violations().validate(form).messageParameters(params).throwIfAny();
     } catch (ViolationException ex) {
       for (String message : ExceptionUtil.getMessageList(ex, false)) {

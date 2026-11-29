@@ -98,7 +98,7 @@ public class Main {
   private static void propertyPathの指定_項目名の表示() {
     Family family = new Family(new Person("John", 25), new Person("Paul", 27));
     MessageParameters params =
-        Violations.newMessageParameters().isMessageWithItemName(true).showsItemNamePath(true);
+        Violations.newMessageParameters().showsItemName(true).showsItemNamePath(true);
 
     try {
       var constraintViolations = validator.validate(family);

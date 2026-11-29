@@ -71,7 +71,7 @@ public class Main {
 
   private static void メッセージの項目名表示有無を選択したい_個別validation時() {
     Account account = new Account(null, null);
-    MessageParameters params = Violations.newMessageParameters().isMessageWithItemName(true);
+    MessageParameters params = Violations.newMessageParameters().showsItemName(true);
 
     try {
       var constraintViolations = validator.validate(account);
@@ -89,7 +89,7 @@ public class Main {
   private static void メッセージの前後に追加文言を付加したい() {
     Account account = new Account(null, null);
     MessageParameters params = Violations.newMessageParameters()
-        .isMessageWithItemName(true)
+        .showsItemName(true)
         .messagePrefix("アップロードしたエクセルファイルにおいて、");
 
     try {
@@ -108,7 +108,7 @@ public class Main {
   private static void Argを使用() {
     Account account = new Account(null, null);
     MessageParameters params = Violations.newMessageParameters()
-        .isMessageWithItemName(true)
+        .showsItemName(true)
         .messagePrefix(Arg.message("ABOUT_UPLOADED_EXCEL"));
 
     try {

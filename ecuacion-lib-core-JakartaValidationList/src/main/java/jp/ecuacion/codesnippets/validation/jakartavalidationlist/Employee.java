@@ -2,7 +2,9 @@ package jp.ecuacion.codesnippets.validation.jakartavalidationlist;
 
 import jakarta.validation.Valid;
 import java.util.List;
+import jp.ecuacion.lib.core.annotation.ItemNameKeyClass;
 
-public record Employee(String name,  List<@Valid Laptop> laptopList) {
+public record Employee(String name,
+    @ItemNameKeyClass("laptop") List<@Valid Laptop> laptopList) {
 
 }

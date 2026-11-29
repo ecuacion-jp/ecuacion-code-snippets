@@ -15,7 +15,7 @@ public class Main {
 
     try {
       var params = Violations.newMessageParameters()
-          .isMessageWithItemName(true)
+          .showsItemName(true)
           .showsItemNamePath(true);
       new Violations().validate(employee).messageParameters(params).throwIfAny();
 

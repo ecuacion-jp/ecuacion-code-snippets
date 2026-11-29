@@ -17,7 +17,7 @@ public class Main {
 
   public static void 基本的な使い方() {
     Account account = new Account(null, null);
-    var params = Violations.newMessageParameters().isMessageWithItemName(true);
+    var params = Violations.newMessageParameters().showsItemName(true);
 
     try {
       var constraintViolations = validator.validate(account);
