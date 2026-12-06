@@ -5,6 +5,7 @@ import jakarta.validation.ConstraintViolationException;
 import jakarta.validation.Validation;
 import jakarta.validation.Validator;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import jp.ecuacion.lib.core.exception.ConstraintViolationExceptionWithParameters;
 import jp.ecuacion.lib.core.jakartavalidation.constraintvalidator.CreateMultipleConstraintViolationsConstraintValidatorFactory;
 import jp.ecuacion.lib.core.util.ExceptionUtil;
@@ -61,29 +62,32 @@ public class Main {
   }
 
   public static void propertyPathの指定_階層のあるpropertyPath() {
-    var family = new FamilyWithMessage(new Person("John", 25), new Person("Paul", 27));
+    var trip = new TripWithMessage(new Flight("NH001", LocalDateTime.of(2026, 5, 5, 10, 0)),
+        new Flight("NH002", LocalDateTime.of(2026, 5, 3, 18, 0)));
 
-    var constraintViolations = validator.validate(family);
+    var constraintViolations = validator.validate(trip);
     for (var cv : constraintViolations) {
       System.out.println(cv.getMessage());
     }
   }
 
   private static void propertyPathの指定_ExceptionUtilによるメッセージ出力() {
-    Family family = new Family(new Person("John", 25), new Person("Paul", 27));
+    Trip trip = new Trip(new Flight("NH001", LocalDateTime.of(2026, 5, 5, 10, 0)),
+        new Flight("NH002", LocalDateTime.of(2026, 5, 3, 18, 0)));
 
-    var set = validator.validate(family);
+    var set = validator.validate(trip);
     for (String message : ExceptionUtil.getMessageList(set)) {
       System.out.println(message);
     }
   }
 
   private static void propertyPathの指定_itemNamePathの表示() {
-    Family family = new Family(new Person("John", 25), new Person("Paul", 27));
+    Trip trip = new Trip(new Flight("NH001", LocalDateTime.of(2026, 5, 5, 10, 0)),
+        new Flight("NH002", LocalDateTime.of(2026, 5, 3, 18, 0)));
     MessageParameters params = Violations.newMessageParameters().showsItemNamePath(true);
 
     try {
-      var constraintViolations = validator.validate(family);
+      var constraintViolations = validator.validate(trip);
       if (constraintViolations.size() > 0) {
         throw new ConstraintViolationExceptionWithParameters(constraintViolations, params);
       }
@@ -96,12 +100,13 @@ public class Main {
   }
 
   private static void propertyPathの指定_項目名の表示() {
-    Family family = new Family(new Person("John", 25), new Person("Paul", 27));
+    Trip trip = new Trip(new Flight("NH001", LocalDateTime.of(2026, 5, 5, 10, 0)),
+        new Flight("NH002", LocalDateTime.of(2026, 5, 3, 18, 0)));
     MessageParameters params =
         Violations.newMessageParameters().showsItemName(true).showsItemNamePath(true);
 
     try {
-      var constraintViolations = validator.validate(family);
+      var constraintViolations = validator.validate(trip);
       if (constraintViolations.size() > 0) {
         throw new ConstraintViolationExceptionWithParameters(constraintViolations, params);
       }
@@ -114,9 +119,10 @@ public class Main {
   }
 
   private static void getPropertyPathでフィールドを指定する方法() {
-    var project = new FamilyWithMessage(new Person("John", 25), new Person("Paul", 27));
+    var trip = new TripWithMessage(new Flight("NH001", LocalDateTime.of(2026, 5, 5, 10, 0)),
+        new Flight("NH002", LocalDateTime.of(2026, 5, 3, 18, 0)));
 
-    for (ConstraintViolation<?> v : multipleValidator.validate(project)) {
+    for (ConstraintViolation<?> v : multipleValidator.validate(trip)) {
       System.out.println(v.getMessage() + "(propertyPath: " + v.getPropertyPath() + ")");
     }
   }
