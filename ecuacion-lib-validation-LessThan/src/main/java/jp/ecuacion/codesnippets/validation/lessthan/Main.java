@@ -12,6 +12,7 @@ public class Main {
   public static void main(String... args) {
     基本的な使い方();
     Stringの比較();
+    変換できない値の場合();
   }
 
   public static void 基本的な使い方() {
@@ -28,6 +29,19 @@ public class Main {
     var project = new ProjectWithStringDates("some project", "2026/01/01", "2025/12/31");
 
     for (String message : ExceptionUtil.getMessageList(validator.validate(project))) {
+      System.out.println(message);
+    }
+  }
+
+  private static void 変換できない値の場合() {
+    var project = new ProjectWithStringDates("some project", "2026/13/99", "2025/12/31");
+
+    for (String message : ExceptionUtil.getMessageList(validator.validate(project))) {
+      System.out.println(message);
+    }
+
+    // 項目名入りのメッセージ
+    for (String message : ExceptionUtil.getMessageList(validator.validate(project), true)) {
       System.out.println(message);
     }
   }
