@@ -1,0 +1,10 @@
+{
+  "customerName": "",
+  "orderDate": "2026-12-20",
+  "deliveryDate": "2026-12-18",
+  "shippingAddress": { "postalCode": "", "city": "Paris" },
+  "lines": [
+    { "productCode": "A-1", "quantity": 1, "gift": false },
+    { "productCode": "", "quantity": 0, "gift": true, "giftMessage": "" }
+  ]
+}
