@@ -12,3 +12,6 @@ curl -s -X POST http://localhost:8080/orders -H "Content-Type: application/json"
 ```
 
 Change it to `-H "Accept-Language: fr"` to see the messages in French.
+
+Post it to `/orders/via-service` to see the errors of the validation in the service
+(`ConstraintViolationException`, whose messages are built by `ExceptionUtil`).
